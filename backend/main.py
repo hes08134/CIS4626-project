@@ -1,44 +1,62 @@
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
+
+from backend.prompts import travel_template
+from backend.llm import generate_response
 
 app = FastAPI()
 
-# Allow requests from the React frontend
+# CORS configuration
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173"
+    ],
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
 
-# User travel information
+# User travel profile
 class TravelRequest(BaseModel):
-    destination: str
-    duration: int
-    budget: float
+    destination: str = Field(min_length=1)
+    duration: int = Field(gt=0)
+    budget: float = Field(ge=0)
     travelStyle: str
     request: str
 
 
-# Test endpoint
 @app.get("/")
 def home():
     return {"message": "Travel Planner API is running"}
 
 
-# Receive travel information from React
 @app.post("/generate")
 def generate_plan(data: TravelRequest):
 
-    result = (
-        f"Destination: {data.destination}\n"
-        f"Duration: {data.duration} days\n"
-        f"Budget: ${data.budget}\n"
-        f"Travel Style: {data.travelStyle}\n"
-        f"Request: {data.request}"
-    )
+    try:
+        # Step 1: Construct the prompt
+        prompt = travel_template.full_prompt(
+            destination=data.destination,
+            duration=data.duration,
+            budget=data.budget,
+            travelStyle=data.travelStyle,
+            request=data.request
+        )
 
-    return {"result": result}
+        # Step 2: Generate a travel plan using Gemini
+        result = generate_response(prompt)
+
+        # Step 3: Return the generated travel plan
+        return {"result": result}
+
+    except Exception as error:
+        print("Error:", error)
+
+        raise HTTPException(
+            status_code=502,
+            detail="Failed to generate travel plan."
+        )

@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import ReactMarkdown from "react-markdown";
 import "./App.css";
 
 function App() {
@@ -17,22 +18,19 @@ function App() {
     setResult("");
 
     try {
-      const response = await fetch(
-        "http://127.0.0.1:8000/generate",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            destination: destination,
-            duration: Number(duration),
-            budget: Number(budget),
-            travelStyle: travelStyle,
-            request: request,
-          }),
-        }
-      );
+      const response = await fetch("http://127.0.0.1:8000/generate", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+        destination: destination,
+        duration: Number(duration),
+        budget: Number(budget),
+        travelStyle: travelStyle,
+        request: request,
+        }),
+      });
 
       if (!response.ok) {
         throw new Error("Failed to generate travel plan.");
@@ -114,7 +112,9 @@ function App() {
 
           <h2>Your Travel Plan</h2>
           <div className="result">
-            {result || "Your personalized itinerary will appear here."}
+            <ReactMarkdown>
+              {result || "Your personalized itinerary will appear here."}
+            </ReactMarkdown>
           </div>
         </section>
       </div>
