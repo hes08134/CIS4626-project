@@ -1,14 +1,18 @@
 
+import time
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
+from typing import Literal
 
-from backend.prompts import travel_template
+from backend.prompts import basic_template, travel_template
 from backend.llm import generate_response
+from backend.workflow import generate_multi_step_plan
+
 
 app = FastAPI()
 
-# CORS configuration
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -16,17 +20,21 @@ app.add_middleware(
         "http://127.0.0.1:5173"
     ],
     allow_methods=["*"],
-    allow_headers=["*"],
+    allow_headers=["*"]
 )
 
 
-# User travel profile
 class TravelRequest(BaseModel):
+
     destination: str = Field(min_length=1)
     duration: int = Field(gt=0)
     budget: float = Field(ge=0)
     travelStyle: str
     request: str
+
+    method: Literal[
+        "basic", "engineered", "multi_step"
+    ] = "engineered"
 
 
 @app.get("/")
@@ -38,22 +46,39 @@ def home():
 def generate_plan(data: TravelRequest):
 
     try:
-        # Step 1: Construct the prompt
-        prompt = travel_template.full_prompt(
-            destination=data.destination,
-            duration=data.duration,
-            budget=data.budget,
-            travelStyle=data.travelStyle,
-            request=data.request
-        )
 
-        # Step 2: Generate a travel plan using Gemini
-        result = generate_response(prompt)
+        start_time = time.perf_counter()
 
-        # Step 3: Return the generated travel plan
-        return {"result": result}
+        user_data = data.model_dump(exclude={"method"})
+
+        # Method A: Basic Prompt
+        if data.method == "basic":
+
+            prompt = basic_template.full_prompt(**user_data)
+            result = generate_response(prompt)
+
+        # Method B: Engineered Prompt
+        elif data.method == "engineered":
+
+            prompt = travel_template.full_prompt(**user_data)
+            result = generate_response(prompt)
+
+        # Method C: LangChain Multi-Step Workflow
+        else:
+
+            output = generate_multi_step_plan(user_data)
+            result = output["result"]
+
+        response_time = time.perf_counter() - start_time
+
+        return {
+            "result": result,
+            "method": data.method,
+            "response_time": round(response_time, 2)
+        }
 
     except Exception as error:
+
         print("Error:", error)
 
         raise HTTPException(
