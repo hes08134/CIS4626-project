@@ -156,3 +156,47 @@ itinerary_template = (
         5. Additional Travel Tips
     """)
 )
+
+# Iterative Refinement
+refinement_template = (
+    PromptTemplate("""
+    Revise the existing travel itinerary based on
+    the user's additional request.
+
+    Original Travel Profile:
+    Destination: {destination}
+    Duration: {duration} days
+    Budget: ${budget}
+    Travel Style: {travelStyle}
+    Original Request: {request}
+
+    Current Travel Plan:
+    {previous_plan}
+
+    Additional User Request:
+    {refinement_request}
+    """)
+    .with_role("a professional travel planner")
+    .with_constraints([
+        "Modify the existing itinerary based on the additional request.",
+        "Preserve previous activities and preferences unless changes are necessary.",
+        "Respect the latest user request when it conflicts with earlier preferences.",
+        "Consider budget, duration, and travel distance.",
+        "Update the estimated budget breakdown.",
+        "Clearly state whether lodging is included.",
+        "Explain the major changes made to the itinerary.",
+        "Do not present unverified information as confirmed.",
+        "Return the complete revised itinerary, not just the changes."
+    ])
+    .with_output_format("""
+        1. Summary of Changes
+        2. Updated Trip Overview
+        3. Revised Day-by-Day Itinerary
+        - Morning
+        - Afternoon
+        - Evening
+        4. Recommended Restaurants
+        5. Updated Estimated Budget Breakdown
+        6. Additional Travel Tips
+    """)
+)

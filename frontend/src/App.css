@@ -3,6 +3,7 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: 40px 24px;
+  color: #1e293b;
 }
 
 h1 {
@@ -21,14 +22,21 @@ h2 {
   grid-template-columns: 1fr 2fr;
   gap: 24px;
   margin-top: 30px;
+  align-items: start;
 }
 
 .profile,
-.main-content {
+.main-content,
+.history-section {
   background: white;
   padding: 24px;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
+}
+
+.profile,
+.main-content {
+  min-width: 0;
 }
 
 label {
@@ -70,31 +78,249 @@ button:hover {
   background: #1d4ed8;
 }
 
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .character-count {
   text-align: right;
   color: #64748b;
   font-size: 13px;
 }
 
+/* Profile Management */
+
+.profile-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.secondary-button {
+  background: #eff6ff;
+  color: #2563eb;
+  border: 1px solid #bfdbfe;
+}
+
+.secondary-button:hover {
+  background: #dbeafe;
+}
+
+.profile-message {
+  font-size: 13px;
+  color: #475569;
+  margin-top: 12px;
+}
+
+/* Prompting Method */
+
+.method-section {
+  margin-bottom: 20px;
+}
+
+.method-description {
+  font-size: 13px;
+  color: #64748b;
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+/* Response Information */
+
+.result-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.result-info span {
+  background: #eff6ff;
+  color: #1d4ed8;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Markdown Result */
+
 .result {
   background: #f8fafc;
   padding: 20px;
   border-radius: 8px;
   min-height: 150px;
-  color: #64748b;
+  color: #334155;
+  white-space: normal;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  font-size: 14px;
 }
+
+.result p {
+  margin: 8px 0;
+}
+
+.result ul,
+.result ol {
+  margin: 8px 0;
+  padding-left: 24px;
+}
+
+.result li {
+  margin: 4px 0;
+}
+
+.result h1,
+.result h2,
+.result h3 {
+  margin: 18px 0 10px;
+}
+
+.result hr {
+  border: none;
+  border-top: 1px solid #e2e8f0;
+  margin: 20px 0;
+}
+
+.error-message {
+  background: #fef2f2;
+  color: #b91c1c;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* Conversation History */
+
+.history-section {
+  margin-top: 24px;
+}
+
+.history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.history-header h2 {
+  margin: 0;
+}
+
+.clear-button {
+  width: auto;
+  background: white;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+  font-size: 13px;
+}
+
+.clear-button:hover {
+  background: #fef2f2;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.history-item p {
+  margin: 4px 0;
+  color: #475569;
+  font-size: 13px;
+}
+
+.history-item small {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.history-item button {
+  width: auto;
+  flex-shrink: 0;
+}
+
+.empty-history {
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* Responsive Layout */
 
 @media (max-width: 768px) {
   .layout {
     grid-template-columns: 1fr;
   }
+
+  .history-item {
+    flex-wrap: wrap;
+  }
+
+  .profile-actions {
+    flex-direction: column;
+  }
 }
 
-.result {
-  white-space: pre-wrap;
+/* Iterative Refinement */
+
+.refinement-section {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
 }
 
-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
+.refinement-section h2 {
+  margin-bottom: 8px;
+}
+
+.refinement-description {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.refinement-button {
+  margin-top: 12px;
+  background: #2563eb;
+}
+
+.refinement-button:hover {
+  background: #1d4ed8;
+}
+
+.refinement-history {
+  margin-top: 20px;
+  padding: 16px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.refinement-history h3 {
+  font-size: 14px;
+  margin: 0 0 12px;
+}
+
+.refinement-history-item {
+  padding: 10px;
+  margin-bottom: 8px;
+  background: #eff6ff;
+  color: #334155;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.refinement-history-item:last-child {
+  margin-bottom: 0;
 }
