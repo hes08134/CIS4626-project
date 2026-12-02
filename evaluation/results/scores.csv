@@ -1,0 +1,16 @@
+case_id,destination,method,response_time,personalization,budget_adherence,completeness,practicality,readability,notes
+T1,Boston,basic,5.13,5,4,5,4,5,Strong festive timed itinerary; transit only in buffer and holiday opening times need checking.
+T1,Boston,engineered,3.8,5,5,4,4,5,Clear cost categories and holiday caveats; meals and timing less integrated into daily schedule.
+T1,Boston,multi_step,10.29,5,4,5,4,5,Indoor backups and festive activities; attraction subtotal range inconsistent and Blink event unverified.
+T2,New York,basic,4.5,5,4,4,3,5,"Strong food focus and itemized costs; multiple cross-borough trips, two dinners on day 2, some meals omitted."
+T2,New York,engineered,4.18,4,4,4,3,5,"Casual Korean food and pizza included; sightseeing dominates parts of plan, vague food allocation and Brooklyn routing."
+T2,New York,multi_step,12.02,5,5,5,4,5,Timed food-focused itinerary and comprehensive meal budget; ambiguous Brooklyn/Scarr routing and shared meal assumption.
+T3,Washington DC,basic,4.16,5,5,5,3,5,Free history attractions and low transit costs; dense museum schedule and reservation timing need verification.
+T3,Washington DC,engineered,3.19,4,5,4,4,5,Free attractions and explicit budget buffer; less history-specific natural history stop and fewer meal details.
+T4,Chicago,basic,5.09,5,4,5,3,5,Specific local boutiques and cafes; food allowance tight with breakfasts omitted and several cross-district trips.
+T4,Chicago,multi_step,10.23,5,3,4,5,5,Efficient district-per-day layout; $35/day food allowance tight for listed meals and no contingency.
+T5,Miami,basic,4.66,5,3,5,3,5,Specific seafood and scenic stops; daily totals inconsistent with item costs and transport not fully budgeted.
+T5,Miami,engineered,3.3,5,5,4,4,5,Slow pace and explicit rideshare/food allocations; restaurants not consistently assigned to daily meals.
+T5,Miami,multi_step,8.55,5,4,4,5,5,Relaxed pace and named waterfront lunches; breakfasts and dinners not explicitly budgeted.
+T3,Washington DC,multi_step,10.64,5,4,5,3,5,"Detailed history itinerary and meal estimates; long first day, cross-town travel and unverified Circulator advice."
+T4,Chicago,engineered,4.51,5,5,4,4,5,Shopping allowance and buffer explicit; local boutiques unnamed and some meals generic.

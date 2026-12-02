@@ -1,0 +1,4 @@
+method,personalization,budget_adherence,completeness,practicality,readability,overall_quality,response_time
+basic,5.0,4.0,4.8,3.2,5.0,4.4,4.71
+engineered,4.6,4.8,4.0,3.8,5.0,4.44,3.8
+multi_step,5.0,4.0,4.6,4.2,5.0,4.56,10.35

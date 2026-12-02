@@ -1,0 +1,43 @@
+
+[
+  {
+    "case_id": "T1",
+    "destination": "Boston",
+    "duration": 2,
+    "budget": 300,
+    "travelStyle": "Sightseeing",
+    "request": "This is my first time visiting Boston. I want to enjoy the Christmas atmosphere on December 23-24, 2026. Consider cold weather and recommend indoor activities as well. My accommodation is already paid for."
+  },
+  {
+    "case_id": "T2",
+    "destination": "New York",
+    "duration": 3,
+    "budget": 500,
+    "travelStyle": "Food and Dining",
+    "request": "I want to explore local restaurants, Korean food, and famous New York pizza. Avoid expensive fine dining and use public transportation. My accommodation is already paid for."
+  },
+  {
+    "case_id": "T3",
+    "destination": "Washington DC",
+    "duration": 2,
+    "budget": 250,
+    "travelStyle": "Sightseeing",
+    "request": "I am a college student interested in American history and museums. Prioritize free attractions and minimize transportation costs. My accommodation is already paid for."
+  },
+  {
+    "case_id": "T4",
+    "destination": "Chicago",
+    "duration": 3,
+    "budget": 450,
+    "travelStyle": "Shopping",
+    "request": "I want to visit popular shopping areas, local stores, and cafes during winter. Avoid excessive outdoor walking and include shopping expenses in the budget. My accommodation is already paid for."
+  },
+  {
+    "case_id": "T5",
+    "destination": "Miami",
+    "duration": 3,
+    "budget": 600,
+    "travelStyle": "Relaxation",
+    "request": "I want a relaxing vacation with beaches, local seafood restaurants, and scenic views. Avoid crowded nightlife and overly busy schedules. My accommodation is already paid for."
+  }
+]
