@@ -1,9 +1,7 @@
 # Personalized AI Travel Planner
 
-**Author:** Eunseo Hwang
-**Course:** CIS 4626
-**University:** Temple University
-**Domain:** Travel Planning
+**Temple University Fall 2026**
+**CIS 4626 Introduction to Deep Learning and LLMs Final Project** 
 
 ## 1. Project Overview
 
@@ -137,9 +135,9 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Configure the Google Gemini API Key as an environment variable before running the backend server.
+Create a `.env` file in the project root directory and add your Gemini API key.
 
-```bash
+```env
 GEMINI_API_KEY=your_api_key_here
 ```
 
