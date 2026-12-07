@@ -4,6 +4,8 @@
 
 **CIS 4626 Introduction to Deep Learning and LLMs Final Project** 
 
+**Author: Eunseo Hwang**
+
 ## 1. Project Overview
 
 Personalized AI Travel Planner is a web application that generates travel plans using a Large Language Model (LLM) based on users' travel options and personal preferences.
@@ -119,7 +121,7 @@ The following requirements are needed to run this project:
 
 ### 8.2 Clone the Repository
 
-Copy GitHub Repository to your local enviorment.
+Clone the GitHub repository to your local environment.
 
 ```bash
 git clone https://github.com/hes08134/CIS4626-project.git
