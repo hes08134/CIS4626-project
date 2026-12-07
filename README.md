@@ -1,6 +1,7 @@
 # Personalized AI Travel Planner
 
 **Temple University Fall 2026**
+
 **CIS 4626 Introduction to Deep Learning and LLMs Final Project** 
 
 ## 1. Project Overview
