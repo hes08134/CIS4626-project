@@ -122,32 +122,42 @@ The following requirements are needed to run this project:
 
 Copy GitHub Repository to your local enviorment.
 
+```bash
 git clone https://github.com/hes08134/CIS4626-project.git
 cd CIS4626-project
+```
 
 ### 8.3 Backend Setup
 
 Create a Python virtual environment and install the required dependencies.
 
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+```
 
 Configure the Google Gemini API Key as an environment variable before running the backend server.
 
+```bash
 GEMINI_API_KEY=your_api_key_here
+```
 
 Start the FastAPI backend server.
 
+```bash
 python -m uvicorn backend.main:app --reload
+```
 
 ### 8.4 Frontend Setup
 
 Open the Frontend directory, install the necessary npm dependencies, and start the Vite development server.
 
+```bash
 cd frontend
 npm install
 npm run dev
+```
 
 ### 8.5 Using the Application
 
